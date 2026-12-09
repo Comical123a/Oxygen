@@ -2,9 +2,11 @@ import java.security.MessageDigest
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.language.jvm.tasks.ProcessResources
+import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     id("net.fabricmc.fabric-loom") version "1.18.4"
+    id("maven-publish")
     idea
 }
 
@@ -135,4 +137,23 @@ tasks.named<JavaExec>("runClient") {
 idea.module {
     excludeDirs = excludeDirs + files("run", ".gradle")
     isDownloadSources = true
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("github") {
+            artifactId = "oxygen"
+            artifact(tasks.named("jar"))
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/Comical123a/Oxygen")
+            credentials {
+                username = System.getenv("USERNAME") ?: ""
+                password = System.getenv("TOKEN") ?: ""
+            }
+        }
+    }
 }
