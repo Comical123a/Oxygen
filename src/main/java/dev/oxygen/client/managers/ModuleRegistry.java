@@ -7,15 +7,12 @@ import dev.oxygen.client.events.InputPressEvent;
 import dev.oxygen.client.events.WorldRenderEvent;
 import dev.oxygen.client.events.EventHandler;
 import dev.oxygen.client.utils.ExperimentalFeatures;
-import dev.oxygen.client.integrations.baritone.BaritoneBridge;
 import dev.oxygen.client.utils.KeyUtils;
 import dev.oxygen.client.modules.PlacementModule;
 import dev.oxygen.client.modules.HudWidgetModule;
 import dev.oxygen.client.modules.Keybind;
 import dev.oxygen.client.modules.Module;
 import dev.oxygen.client.modules.ModuleCategory;
-import dev.oxygen.client.modules.client.BaritoneModule;
-import dev.oxygen.client.modules.movement.ObstaclePasserModule;
 import dev.oxygen.client.settings.JsonConfigurable;
 import dev.oxygen.client.settings.NamedEntry;
 
@@ -43,16 +40,6 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
          }
       });
       return placementModules;
-   }
-
-   private void registerPathfindingModules() {
-      BaritoneBridge bridge = ClientContext.baritoneBridge;
-      BaritoneModule baritoneModule = new BaritoneModule();
-      this.registerModule(baritoneModule);
-      if (bridge.isAvailable()) {
-         ObstaclePasserModule obstaclePasserModule = new ObstaclePasserModule();
-         this.registerModule(obstaclePasserModule);
-      }
    }
 
    public ModuleRegistry() {
@@ -240,7 +227,6 @@ public final class ModuleRegistry extends Registry<Module> implements ClientAcce
       if (!this.registerModule(new dev.oxygen.client.modules.render.XrayModule())) throw new IllegalStateException("Registration rejected XrayModule");
       if (!this.registerModule(new dev.oxygen.client.modules.render.ZoomModule())) throw new IllegalStateException("Registration rejected ZoomModule");
 
-      this.registerPathfindingModules();
       List<Module> registeredModules = (List<Module>)this.entries;
       registeredModules.sort(Comparator.comparing((Function<Module, String>)NamedFeature::getName));
    }

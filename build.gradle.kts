@@ -1,11 +1,10 @@
-import java.security.MessageDigest
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.language.jvm.tasks.ProcessResources
 import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.18.4"
+    id("net.fabricmc.fabric-loom") version "1.19.4"
     id("maven-publish")
     idea
 }
@@ -31,19 +30,7 @@ repositories {
 }
 
 configurations {
-    create("baritoneDistribution") { isTransitive = false }
     create("entityCullingDistribution") { isTransitive = false }
-}
-
-val baritone = providers.provider {
-    val jar = configurations["baritoneDistribution"].singleFile
-    val sha256 = MessageDigest.getInstance("SHA-256")
-        .digest(jar.readBytes())
-        .joinToString("") { byte -> "%02x".format(byte.toInt() and 0xff) }
-    if (sha256 != "8804988ac4f6c70871a174c3c90002bfcdfc485b59f96d43f4b4ec942820f2b4") {
-        throw GradleException("Baritone download does not match the pinned Meteor fork snapshot")
-    }
-    jar
 }
 
 fun nestedLibraries(configuration: org.gradle.api.artifacts.Configuration, configure: org.gradle.api.tasks.util.PatternFilterable.() -> Unit): FileCollection {
@@ -71,14 +58,9 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testCompileOnly("org.jetbrains:annotations:26.0.2")
 
-    add("baritoneDistribution", "meteordevelopment:baritone:26.3-SNAPSHOT")
     add("entityCullingDistribution", "maven.modrinth:entityculling:42iHT1ru")
 
-    compileOnly(files(baritone))
-    localRuntime(files(baritone))
-    implementation(nestedLibraries(configurations["baritoneDistribution"]) {
-        include("META-INF/jars/*.jar")
-    })
+    compileOnly("meteordevelopment:baritone:26.3-SNAPSHOT")
     localRuntime(nestedLibraries(configurations["entityCullingDistribution"]) {
         include("META-INF/jars/*.jar")
     })
@@ -118,6 +100,12 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-proc:none", "-Xmaxerrs", "5000"))
     options.isFork = true
     options.forkOptions.memoryMaximumSize = if (providers.environmentVariable("CI").isPresent) "384m" else "4g"
+}
+
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = "dev.oxygen.launcher.StandaloneLauncher"
+    }
 }
 
 // Unit tests live in src/test/java and cover pure logic that does not need a running Minecraft.

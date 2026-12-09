@@ -4,7 +4,6 @@ import dev.oxygen.client.ClientAccess;
 import dev.oxygen.client.ClientContext;
 import dev.oxygen.client.OxygenClient;
 import dev.oxygen.client.events.ClientInitializationEvent;
-import dev.oxygen.client.integrations.baritone.BaritoneAdapter;
 import dev.oxygen.client.integrations.baritone.DisabledBaritoneBridge;
 import dev.oxygen.client.integrations.xaero.DisabledWaypointAdapter;
 import dev.oxygen.client.integrations.xaero.XaeroWaypointAdapter;
@@ -62,8 +61,7 @@ public final class ClientInitializer {
          return;
       }
       // Constructors publish services in dependency order before modules bind to them.
-      ClientContext.baritoneBridge = FabricLoader.getInstance().isModLoaded("baritone-meteor")
-         ? new BaritoneAdapter() : new DisabledBaritoneBridge();
+      ClientContext.baritoneBridge = new DisabledBaritoneBridge();
       ClientContext.waypointAdapter = FabricLoader.getInstance().isModLoaded("xaerominimap")
          ? new XaeroWaypointAdapter() : new DisabledWaypointAdapter();
       FontSupport.initialize();

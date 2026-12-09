@@ -7,7 +7,6 @@ import dev.oxygen.client.managers.RotationManager;
 import dev.oxygen.client.managers.ServerStateManager;
 import dev.oxygen.client.managers.ModuleRegistry;
 import dev.oxygen.client.modules.client.AntiCheatModule;
-import dev.oxygen.client.modules.client.BaritoneModule;
 import dev.oxygen.client.modules.client.ColorsModule;
 import dev.oxygen.client.modules.client.HUDModule;
 import dev.oxygen.client.modules.combat.AnchorAuraModule;
@@ -183,7 +182,6 @@ public final class ModuleDependencies {
       InventorySorterModule.bindModules(registry);
       AutoMaceModule.bindReferencedModules(registry);
       AntiFeetPlaceModule.bindModules(registry);
-      BaritoneModule.bindModuleDependencies(registry);
       ObstaclePasserModule.bindModules(registry);
    }
 

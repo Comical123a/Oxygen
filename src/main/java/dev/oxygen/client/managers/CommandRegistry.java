@@ -3,7 +3,6 @@ package dev.oxygen.client.managers;
 import dev.oxygen.client.ClientAccess;
 import dev.oxygen.client.ClientContext;
 import dev.oxygen.client.NamedFeature;
-import dev.oxygen.client.commands.BaritoneCommand;
 import dev.oxygen.client.commands.ModuleCommand;
 import dev.oxygen.client.commands.Command;
 import dev.oxygen.client.commands.EnemyFriendCommand;
@@ -56,10 +55,6 @@ public final class CommandRegistry extends Registry<Command> implements ClientAc
       this.registerCommand(new EnemyFriendCommand(SocialRole.ENEMY));
    }
 
-   private void registerPathfindingCommand() {
-      this.registerCommand(new BaritoneCommand());
-   }
-
    public CommandRegistry() {
       EventBus eventBus = ClientAccess.eventBus;
       eventBus.subscribe(this);
@@ -108,7 +103,6 @@ public final class CommandRegistry extends Registry<Command> implements ClientAc
       this.registerCommand(new dev.oxygen.client.commands.WebhookCommand());
       this.registerCommand(new dev.oxygen.client.commands.YawCommand());
 
-      this.registerPathfindingCommand();
       this.registerRelationshipCommands();
       this.registerModuleAliasCommands();
       ((List<Command>)this.getRegistry()).sort(Comparator.comparing((Function<Command, String>)NamedFeature::getName));
