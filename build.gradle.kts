@@ -4,7 +4,7 @@ import org.gradle.language.jvm.tasks.ProcessResources
 import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.19.4"
+    id("net.fabricmc.fabric-loom") version "1.19.7"
     id("maven-publish")
     idea
 }
