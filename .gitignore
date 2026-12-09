@@ -1,0 +1,27 @@
+# Gradle stuff
+.gradle/
+# Java build files
+build/
+# Runtime stuff
+run/
+# Compiled code
+bin/
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+/integration-dependencies/
+*.jfr
+# Debugging
+debug.log
+# Git patches
+*.patch
+# Gitlab
+.gitlab
+# Logs
+logs/
+# Hide all docs
+*.md
+# But not README.md
+!README.md

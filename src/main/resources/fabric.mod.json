@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "oxygen",
+  "version": "${version}",
+  "name": "Oxygen",
+  "authors": ["Comical"],
+  "icon": "assets/oxygen/textures/oxygen.png",
+  "description": "Oxygen: The best client for Minecraft Anarchy",
+  "environment": "client",
+  "accessWidener": "oxygen.accesswidener",
+  "entrypoints": {
+    "main": [
+      "dev.oxygen.client.OxygenClient"
+    ],
+    "client": [
+      "dev.oxygen.client.OxygenClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3 <26.5",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "baritone-meteor": "26.3-SNAPSHOT",
+    "entityculling": "*",
+    "sodium": "*",
+    "lithium": "*",
+    "immediatelyfast": "*",
+    "xaerominimap": "*"
+  },
+  "mixins": [
+    "oxygen.mixins.json"
+  ]
+}

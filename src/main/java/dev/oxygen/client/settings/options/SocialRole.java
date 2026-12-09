@@ -1,0 +1,25 @@
+package dev.oxygen.client.settings.options;
+
+import dev.oxygen.client.settings.NamedEntry;
+
+public enum SocialRole implements NamedEntry {
+   FRIEND("friend", "friends"),
+   ENEMY("enemy", "enemies");
+
+   private final String name;
+   private final String pluralName;
+
+   public String getPluralName() {
+      return this.pluralName;
+   }
+
+   @Override
+   public String getName() {
+      return this.name;
+   }
+
+   SocialRole(String name, String pluralName) {
+      this.name = name;
+      this.pluralName = pluralName;
+   }
+}
